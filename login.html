@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stackly - Log In</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <!-- Left Side: Image/Branding -->
+        <div class="auth-left">
+            <div class="auth-overlay"></div>
+            <div class="auth-left-content">
+                <a href="index.html" class="auth-logo">
+                    <img src="assest/logo_0045.webp" alt="Stackly Logo" style="height: 35px; width: auto; filter: brightness(0) invert(1);">
+                </a>
+                <div class="auth-text">
+                    <h2>Build Your Future<br>With Us.</h2>
+                    <p>Access your personalized dashboard to track project progress, manage invoices, and review important documents securely.</p>
+                </div>
+                <div class="auth-copyright">
+                    &copy; 2026 Stackly Chemical Manufacturing. All rights reserved.
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Side: Form -->
+        <div class="auth-right">
+            <div class="auth-form-container">
+                <a href="index.html" class="back-link"><i class="ph ph-arrow-left"></i> Back to Home</a>
+                
+                <h1 class="auth-title">Log In</h1>
+                <p class="auth-subtitle">Welcome back! Please enter your details.</p>
+                
+                <form class="auth-form" id="loginForm">
+                    <div class="form-group">
+                        <label>Select Role <span>*</span></label>
+                        <select id="roleSelect">
+                            <option value="">Choose your role</option>
+                            <option value="admin">Admin</option>
+                            <option value="user">User</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="example@gmail.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Password</label>
+                        <div class="password-input">
+                            <input type="password" placeholder="Enter your password">
+                            <i class="ph ph-eye"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox"> Remember me
+                        </label>
+                        <a href="404.html" class="forgot-link">Forgot Password?</a>
+                    </div>
+                    
+                    <button type="submit" class="btn auth-btn" id="loginBtn">Log In</button>
+                    
+                    <p class="auth-switch">Don't have an account? <a href="signup.html">Sign Up</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+    </script>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent default form submission (page reload)
+            
+            var emailInput = document.querySelector('input[type="email"]').value;
+            var roleSelect = document.getElementById('roleSelect');
+            var role = roleSelect.value;
+            var roleText = roleSelect.options[roleSelect.selectedIndex].text;
+            
+            if (role) {
+                localStorage.setItem('userEmail', emailInput || 'guest@stackly.com');
+                localStorage.setItem('userRole', roleText);
+                
+                if (role === 'admin') {
+                    window.location.href = 'admin-dashboard.html';
+                } else if (role === 'user') {
+                    window.location.href = 'user-dashboard.html';
+                }
+            } else {
+                alert('Please select a role to continue.');
+            }
+        });
+    </script>
+</body>
+</html>
