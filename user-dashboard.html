@@ -124,8 +124,8 @@
     <div class="widget-header"><h3>Assigned Tasks & Projects</h3></div>
     <div style="display: flex; gap: 15px; margin: 20px 0;">
         <button class="btn btn-primary" style="border-radius: 20px; padding: 5px 15px;" onclick="window.location.href='404.html'">All Tasks</button>
-        <button class="btn btn-outline" style="border-radius: 20px; padding: 5px 15px;" onclick="window.location.href='404.html'">In Progress (2)</button>
-        <button class="btn btn-outline" style="border-radius: 20px; padding: 5px 15px;" onclick="window.location.href='404.html'">Pending (2)</button>
+        <button class="btn btn-outline" style="border-radius: 20px; padding: 5px 15px; color: var(--primary-dark); border-color: var(--primary-dark);" onclick="window.location.href='404.html'">In Progress (2)</button>
+        <button class="btn btn-outline" style="border-radius: 20px; padding: 5px 15px; color: var(--primary-dark); border-color: var(--primary-dark);" onclick="window.location.href='404.html'">Pending (2)</button>
     </div>
     
     <div style="display: grid; gap: 15px;">
@@ -146,7 +146,7 @@
                 <p style="color: #666; font-size: 0.9rem; margin-bottom: 10px;">Input the yield metrics for synthesis batches #4890 through #4900.</p>
                 <span style="font-size: 0.8rem; color: #888;"><i class="ph ph-calendar"></i> Due: Tomorrow, 10:00 AM</span>
             </div>
-            <div><button class="btn btn-outline" onclick="window.location.href='404.html'">Update Status</button></div>
+            <div><button class="btn btn-outline" style="color: var(--primary-dark); border-color: var(--primary-dark);" onclick="window.location.href='404.html'">Update Status</button></div>
         </div>
         
         <div class="dash-widget" style="padding: 20px; display: flex; justify-content: space-between; align-items: center; border-left: 4px solid #F59E0B;">
@@ -156,7 +156,7 @@
                 <p style="color: #666; font-size: 0.9rem; margin-bottom: 10px;">Complete the Q3 mandatory compliance e-learning course.</p>
                 <span style="font-size: 0.8rem; color: #888;"><i class="ph ph-calendar"></i> Due: Next Week</span>
             </div>
-            <div><button class="btn btn-outline" onclick="window.location.href='404.html'">Go to Portal</button></div>
+            <div><button class="btn btn-outline" style="color: var(--primary-dark); border-color: var(--primary-dark);" onclick="window.location.href='404.html'">Start Module</button></div>
         </div>
     </div>
 </div>
@@ -166,24 +166,24 @@
     <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 30px;">
         <div class="dash-widget" style="padding: 25px;">
             <h3 style="margin-bottom: 20px;">Apply for Leave</h3>
-            <form class="contact-form">
+            <form class="contact-form" id="leaveForm">
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label>Leave Type</label>
-                    <select><option>Annual Leave / Vacation</option><option>Sick Leave</option><option>Personal Emergency</option><option>Maternity / Paternity</option></select>
+                    <select required><option>Annual Leave / Vacation</option><option>Sick Leave</option><option>Personal Emergency</option><option>Maternity / Paternity</option></select>
                 </div>
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label>Start Date</label>
-                    <input type="date">
+                    <input type="date" required>
                 </div>
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label>End Date</label>
-                    <input type="date">
+                    <input type="date" required>
                 </div>
                 <div class="form-group" style="margin-bottom: 20px;">
                     <label>Reason (Optional)</label>
                     <textarea rows="3" placeholder="Briefly describe your reason..."></textarea>
                 </div>
-                <button type="button" class="btn btn-primary" style="width: 100%;">Submit Application</button>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Application</button>
             </form>
         </div>
         
@@ -256,24 +256,24 @@
         <div class="dash-widget" style="padding: 25px;">
             <h3 style="margin-bottom: 5px;">Create a Ticket</h3>
             <p style="color: #666; font-size: 0.9rem; margin-bottom: 20px;">Submit IT, HR, or Maintenance requests.</p>
-            <form class="contact-form">
+            <form class="contact-form" id="ticketForm">
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label>Department</label>
-                    <select><option>IT Support</option><option>HR Department</option><option>Facility Maintenance</option></select>
+                    <select required><option>IT Support</option><option>HR Department</option><option>Facility Maintenance</option></select>
                 </div>
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label>Priority</label>
-                    <select><option>Low</option><option>Medium</option><option>High / Urgent</option></select>
+                    <select required><option>Low</option><option>Medium</option><option>High / Urgent</option></select>
                 </div>
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label>Subject</label>
-                    <input type="text" placeholder="Brief summary of issue">
+                    <input type="text" placeholder="Brief summary of issue" required>
                 </div>
                 <div class="form-group" style="margin-bottom: 20px;">
                     <label>Description</label>
-                    <textarea rows="4" placeholder="Detailed description of your issue..."></textarea>
+                    <textarea rows="4" placeholder="Detailed description of your issue..." required></textarea>
                 </div>
-                <button type="button" class="btn btn-primary" style="width: 100%;">Submit Ticket</button>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Ticket</button>
             </form>
         </div>
         
@@ -401,6 +401,23 @@
         if(menuToggle && sidebar) {
             menuToggle.addEventListener('click', function() {
                 sidebar.classList.toggle('active');
+            });
+        }
+        
+        // Form Validations and Redirects
+        const leaveForm = document.getElementById('leaveForm');
+        if(leaveForm) {
+            leaveForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                window.location.href = '404.html';
+            });
+        }
+
+        const ticketForm = document.getElementById('ticketForm');
+        if(ticketForm) {
+            ticketForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                window.location.href = '404.html';
             });
         }
     </script>

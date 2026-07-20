@@ -80,31 +80,32 @@
                         </div>
                     </div>
                     
-                    <form class="contact-form">
+                    <form class="contact-form" id="mainContactForm">
                         <div class="form-row">
                             <div class="input-group">
                                 <i class="ph ph-user"></i>
-                                <input type="text" placeholder="Full Name">
+                                <input type="text" id="contactName" placeholder="Full Name">
                             </div>
                             <div class="input-group">
                                 <i class="ph ph-envelope"></i>
-                                <input type="email" placeholder="Email Address">
+                                <input type="email" id="contactEmail" placeholder="Email Address">
                             </div>
                         </div>
                         <div class="form-row">
                             <div class="input-group">
                                 <i class="ph ph-phone"></i>
-                                <input type="text" placeholder="Phone Number">
+                                <input type="text" id="contactPhone" placeholder="Phone Number">
                             </div>
                             <div class="input-group">
                                 <i class="ph ph-tag"></i>
-                                <input type="text" placeholder="Subject">
+                                <input type="text" id="contactSubject" placeholder="Subject">
                             </div>
                         </div>
                         <div class="input-group textarea-group">
                             <i class="ph ph-chat-text"></i>
-                            <textarea placeholder="Your Message" rows="5"></textarea>
+                            <textarea id="contactMessage" placeholder="Your Message" rows="5"></textarea>
                         </div>
+                        <div id="formMessage" style="display: none; padding: 10px; margin-bottom: 15px; border-radius: 5px; font-weight: 500; font-size: 0.9rem;"></div>
                         <button type="submit" class="btn btn-primary submit-btn">Send Message <i class="ph ph-paper-plane-tilt"></i></button>
                     </form>
                 </div>
@@ -356,6 +357,56 @@
             duration: 800,
             once: true
         });
+
+        // Contact Form Validation
+        const contactForm = document.getElementById('mainContactForm');
+        const formMessage = document.getElementById('formMessage');
+
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('contactName').value.trim();
+                const email = document.getElementById('contactEmail').value.trim();
+                const phone = document.getElementById('contactPhone').value.trim();
+                const subject = document.getElementById('contactSubject').value.trim();
+                const message = document.getElementById('contactMessage').value.trim();
+
+                formMessage.style.display = 'block';
+
+                // Check for empty fields
+                if (!name || !email || !phone || !subject || !message) {
+                    formMessage.style.backgroundColor = '#fde8e8';
+                    formMessage.style.color = '#c81e1e';
+                    formMessage.style.border = '1px solid #f8b4b4';
+                    formMessage.innerText = 'Please fill in all required fields.';
+                    return;
+                }
+
+                // Email validation
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    formMessage.style.backgroundColor = '#fde8e8';
+                    formMessage.style.color = '#c81e1e';
+                    formMessage.style.border = '1px solid #f8b4b4';
+                    formMessage.innerText = 'Please enter a valid email address.';
+                    return;
+                }
+
+                // Phone validation (at least 10 digits, allows +, -, spaces)
+                const phoneRegex = /^[\d\+\-\s]{10,}$/;
+                if (!phoneRegex.test(phone)) {
+                    formMessage.style.backgroundColor = '#fde8e8';
+                    formMessage.style.color = '#c81e1e';
+                    formMessage.style.border = '1px solid #f8b4b4';
+                    formMessage.innerText = 'Please enter a valid phone number (at least 10 digits).';
+                    return;
+                }
+
+                // Success Redirect
+                window.location.href = '404.html';
+            });
+        }
     </script>
 </body>
 </html>
